@@ -1,0 +1,136 @@
+{
+  "package": "shipping_tax-001",
+  "archetype": "shipping_tax",
+  "seed": 1,
+  "ok": true,
+  "expectations": [
+    {
+      "label": "starter fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "starter passes regression tests",
+      "ok": true
+    },
+    {
+      "label": "reference passes feature tests",
+      "ok": true
+    },
+    {
+      "label": "reference passes regression tests",
+      "ok": true
+    },
+    {
+      "label": "mutant flat_shipping_only fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "mutant tax_before_discount fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "mutant threshold_pre_discount_strict fails feature tests",
+      "ok": true
+    }
+  ],
+  "variants": {
+    "starter": {
+      "feature": {
+        "passed": false,
+        "tests_run": 10,
+        "failing_tests": [
+          "test_discount_drops_below_threshold",
+          "test_discount_lands_exactly_on_threshold",
+          "test_discount_larger_than_subtotal",
+          "test_empty_cart",
+          "test_exactly_at_free_shipping_threshold",
+          "test_exactly_included_items_no_extra_fee",
+          "test_per_item_fee_beyond_included",
+          "test_tax_uses_discounted_amount",
+          "test_unknown_region_raises",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "reference": {
+      "feature": {
+        "passed": true,
+        "tests_run": 10,
+        "failing_tests": [],
+        "returncode": 0
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:flat_shipping_only": {
+      "feature": {
+        "passed": false,
+        "tests_run": 10,
+        "failing_tests": [
+          "test_discount_drops_below_threshold",
+          "test_discount_larger_than_subtotal",
+          "test_exactly_included_items_no_extra_fee",
+          "test_per_item_fee_beyond_included",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:tax_before_discount": {
+      "feature": {
+        "passed": false,
+        "tests_run": 10,
+        "failing_tests": [
+          "test_discount_drops_below_threshold",
+          "test_discount_lands_exactly_on_threshold",
+          "test_discount_larger_than_subtotal",
+          "test_tax_uses_discounted_amount",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:threshold_pre_discount_strict": {
+      "feature": {
+        "passed": false,
+        "tests_run": 10,
+        "failing_tests": [
+          "test_discount_drops_below_threshold",
+          "test_exactly_at_free_shipping_threshold",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    }
+  },
+  "python": "3.12.3"
+}

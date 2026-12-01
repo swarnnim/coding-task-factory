@@ -1,0 +1,139 @@
+{
+  "package": "discount-021",
+  "archetype": "discount",
+  "seed": 21,
+  "ok": true,
+  "expectations": [
+    {
+      "label": "starter fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "starter passes regression tests",
+      "ok": true
+    },
+    {
+      "label": "reference passes feature tests",
+      "ok": true
+    },
+    {
+      "label": "reference passes regression tests",
+      "ok": true
+    },
+    {
+      "label": "mutant hardcoded_sample fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "mutant ignores_eligibility fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "mutant strict_threshold_no_expiry fails feature tests",
+      "ok": true
+    }
+  ],
+  "variants": {
+    "starter": {
+      "feature": {
+        "passed": false,
+        "tests_run": 10,
+        "failing_tests": [
+          "test_cap_is_enforced",
+          "test_empty_cart",
+          "test_exactly_at_min_spend_qualifies",
+          "test_ineligible_category_does_not_count",
+          "test_invalid_and_case_insensitive_code",
+          "test_mixed_cart_discounts_eligible_only",
+          "test_one_rupee_below_min_spend_fails",
+          "test_order_after_expiry_is_rejected",
+          "test_order_on_expiry_date_is_valid",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "reference": {
+      "feature": {
+        "passed": true,
+        "tests_run": 10,
+        "failing_tests": [],
+        "returncode": 0
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:hardcoded_sample": {
+      "feature": {
+        "passed": false,
+        "tests_run": 10,
+        "failing_tests": [
+          "test_cap_is_enforced",
+          "test_empty_cart",
+          "test_exactly_at_min_spend_qualifies",
+          "test_ineligible_category_does_not_count",
+          "test_invalid_and_case_insensitive_code",
+          "test_mixed_cart_discounts_eligible_only",
+          "test_one_rupee_below_min_spend_fails",
+          "test_order_after_expiry_is_rejected",
+          "test_order_on_expiry_date_is_valid",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:ignores_eligibility": {
+      "feature": {
+        "passed": false,
+        "tests_run": 10,
+        "failing_tests": [
+          "test_ineligible_category_does_not_count",
+          "test_mixed_cart_discounts_eligible_only",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:strict_threshold_no_expiry": {
+      "feature": {
+        "passed": false,
+        "tests_run": 10,
+        "failing_tests": [
+          "test_exactly_at_min_spend_qualifies",
+          "test_order_after_expiry_is_rejected",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    }
+  },
+  "python": "3.12.3"
+}

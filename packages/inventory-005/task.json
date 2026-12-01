@@ -1,0 +1,51 @@
+{
+  "id": "inventory-005",
+  "title": "Inventory reservation with per-customer cap",
+  "archetype": "inventory",
+  "seed": 5,
+  "difficulty": "medium",
+  "base_repo": "shopcore",
+  "starting_version": "1.0.0",
+  "parameters": {
+    "max_per_customer": 8,
+    "atomic": true
+  },
+  "heldout_seed": 1612608683,
+  "example": {
+    "requests": {
+      "SKU-001": 2,
+      "SKU-003": 3
+    },
+    "stock": {
+      "SKU-001": 12,
+      "SKU-003": 40
+    },
+    "already_reserved": 0,
+    "reserved": {
+      "SKU-001": 2,
+      "SKU-003": 3
+    },
+    "rejected": {},
+    "total_reserved": 5,
+    "complete": true
+  },
+  "anti_shortcut": [
+    "Feature tests include seeded randomised held-out cases checked against an independent oracle; hardcoding the worked example fails.",
+    "Tests assert behaviour (amounts, ordering, dicts, raised errors), not source-code strings.",
+    "Boundary cases pin every threshold edge (at / below / above).",
+    "Mutant implementations prove the tests detect plausible wrong behaviour.",
+    "Regression tests protect all base shopcore behaviour."
+  ],
+  "mutants": {
+    "ignores_customer_cap": "Reserves up to stock but never applies the per-customer cap or already_reserved.",
+    "over_reserves_stock": "Applies the customer cap but reserves beyond available stock.",
+    "wrong_atomicity": "Inverts the atomicity rule (partial when the spec says atomic, or all-or-nothing when partial is allowed)."
+  },
+  "harbor": {
+    "instruction": "instruction.md",
+    "config": "task.toml",
+    "environment": "environment/Dockerfile (starter shopcore at /app)",
+    "solution": "solution/solve.sh (installs reference feature.py)",
+    "verifier": "tests/test.sh (unittest feature + regression)"
+  }
+}

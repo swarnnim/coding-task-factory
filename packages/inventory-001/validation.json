@@ -1,0 +1,136 @@
+{
+  "package": "inventory-001",
+  "archetype": "inventory",
+  "seed": 1,
+  "ok": true,
+  "expectations": [
+    {
+      "label": "starter fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "starter passes regression tests",
+      "ok": true
+    },
+    {
+      "label": "reference passes feature tests",
+      "ok": true
+    },
+    {
+      "label": "reference passes regression tests",
+      "ok": true
+    },
+    {
+      "label": "mutant ignores_customer_cap fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "mutant over_reserves_stock fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "mutant wrong_atomicity fails feature tests",
+      "ok": true
+    }
+  ],
+  "variants": {
+    "starter": {
+      "feature": {
+        "passed": false,
+        "tests_run": 10,
+        "failing_tests": [
+          "test_already_at_cap_reserves_nothing",
+          "test_already_reserved_counts_towards_cap",
+          "test_exactly_at_customer_cap",
+          "test_exactly_at_stock",
+          "test_multi_sku_allocation_order",
+          "test_non_positive_qty_raises",
+          "test_one_over_customer_cap",
+          "test_one_over_stock",
+          "test_unknown_sku_has_no_stock",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "reference": {
+      "feature": {
+        "passed": true,
+        "tests_run": 10,
+        "failing_tests": [],
+        "returncode": 0
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:ignores_customer_cap": {
+      "feature": {
+        "passed": false,
+        "tests_run": 10,
+        "failing_tests": [
+          "test_already_at_cap_reserves_nothing",
+          "test_already_reserved_counts_towards_cap",
+          "test_multi_sku_allocation_order",
+          "test_one_over_customer_cap",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:over_reserves_stock": {
+      "feature": {
+        "passed": false,
+        "tests_run": 10,
+        "failing_tests": [
+          "test_one_over_stock",
+          "test_unknown_sku_has_no_stock",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:wrong_atomicity": {
+      "feature": {
+        "passed": false,
+        "tests_run": 10,
+        "failing_tests": [
+          "test_already_reserved_counts_towards_cap",
+          "test_multi_sku_allocation_order",
+          "test_one_over_customer_cap",
+          "test_one_over_stock",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    }
+  },
+  "python": "3.12.3"
+}

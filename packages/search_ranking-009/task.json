@@ -1,0 +1,44 @@
+{
+  "id": "search_ranking-009",
+  "title": "Ranked product search with relevance scoring",
+  "archetype": "search_ranking",
+  "seed": 9,
+  "difficulty": "hard",
+  "base_repo": "shopcore",
+  "starting_version": "1.0.0",
+  "parameters": {
+    "exact_token_points": 100,
+    "prefix_points": 50,
+    "substring_points": 25,
+    "category_points": 10,
+    "rating_threshold": 4.0,
+    "rating_bonus": 5,
+    "in_stock_bonus": 0
+  },
+  "heldout_seed": 3041035222,
+  "example": {
+    "query": "wireless",
+    "result_skus": [
+      "SKU-001"
+    ]
+  },
+  "anti_shortcut": [
+    "Feature tests include seeded randomised held-out cases checked against an independent oracle; hardcoding the worked example fails.",
+    "Tests assert behaviour (amounts, ordering, dicts, raised errors), not source-code strings.",
+    "Boundary cases pin every threshold edge (at / below / above).",
+    "Mutant implementations prove the tests detect plausible wrong behaviour.",
+    "Regression tests protect all base shopcore behaviour."
+  ],
+  "mutants": {
+    "alphabetical_only": "Filters by substring match but sorts alphabetically, ignoring all scoring and bonuses.",
+    "ignores_filters_and_rating": "Scores tokens correctly but ignores in_stock_only/max_price filters and the rating/stock bonuses.",
+    "substring_only": "Treats exact and prefix name matches as plain substring matches and uses the wrong tie-break order."
+  },
+  "harbor": {
+    "instruction": "instruction.md",
+    "config": "task.toml",
+    "environment": "environment/Dockerfile (starter shopcore at /app)",
+    "solution": "solution/solve.sh (installs reference feature.py)",
+    "verifier": "tests/test.sh (unittest feature + regression)"
+  }
+}

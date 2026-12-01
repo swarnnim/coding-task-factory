@@ -1,0 +1,47 @@
+{
+  "id": "discount-021",
+  "title": "Discount code MEGA30 (30% off electronics)",
+  "archetype": "discount",
+  "seed": 21,
+  "difficulty": "medium",
+  "base_repo": "shopcore",
+  "starting_version": "1.0.0",
+  "parameters": {
+    "code": "MEGA30",
+    "percent": 30,
+    "min_spend": 999,
+    "eligible_category": "electronics",
+    "expiry": "2026-12-31",
+    "cap": null
+  },
+  "heldout_seed": 3406127748,
+  "example": {
+    "cart": "1 x Wireless Headphones (SKU-001, electronics, 2999) + 1 x Cotton T-Shirt (SKU-003, clothing, 799)",
+    "subtotal": 3798.0,
+    "eligible_subtotal": 2999.0,
+    "order_date": "2026-12-01",
+    "applied": true,
+    "discount_amount": 899.7,
+    "final_total": 2898.3,
+    "reason": "applied"
+  },
+  "anti_shortcut": [
+    "Feature tests include seeded randomised held-out cases checked against an independent oracle; hardcoding the worked example fails.",
+    "Tests assert behaviour (amounts, ordering, dicts, raised errors), not source-code strings.",
+    "Boundary cases pin every threshold edge (at / below / above).",
+    "Mutant implementations prove the tests detect plausible wrong behaviour.",
+    "Regression tests protect all base shopcore behaviour."
+  ],
+  "mutants": {
+    "ignores_eligibility": "Applies the percentage to the whole cart subtotal and checks the minimum spend against the whole subtotal, ignoring the eligible category.",
+    "strict_threshold_no_expiry": "Uses a strict > minimum-spend comparison (exactly-at-threshold fails) and never checks the expiry date.",
+    "hardcoded_sample": "Returns the worked-example discount amount for any cart with the right code."
+  },
+  "harbor": {
+    "instruction": "instruction.md",
+    "config": "task.toml",
+    "environment": "environment/Dockerfile (starter shopcore at /app)",
+    "solution": "solution/solve.sh (installs reference feature.py)",
+    "verifier": "tests/test.sh (unittest feature + regression)"
+  }
+}

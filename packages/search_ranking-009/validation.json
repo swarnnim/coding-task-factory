@@ -1,0 +1,129 @@
+{
+  "package": "search_ranking-009",
+  "archetype": "search_ranking",
+  "seed": 9,
+  "ok": true,
+  "expectations": [
+    {
+      "label": "starter fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "starter passes regression tests",
+      "ok": true
+    },
+    {
+      "label": "reference passes feature tests",
+      "ok": true
+    },
+    {
+      "label": "reference passes regression tests",
+      "ok": true
+    },
+    {
+      "label": "mutant alphabetical_only fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "mutant ignores_filters_and_rating fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "mutant substring_only fails feature tests",
+      "ok": true
+    }
+  ],
+  "variants": {
+    "starter": {
+      "feature": {
+        "passed": false,
+        "tests_run": 6,
+        "failing_tests": [
+          "test_category_match_and_multi_token",
+          "test_empty_and_no_match",
+          "test_exact_beats_prefix_beats_substring",
+          "test_filters",
+          "test_rating_threshold_and_tiebreaks",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "reference": {
+      "feature": {
+        "passed": true,
+        "tests_run": 6,
+        "failing_tests": [],
+        "returncode": 0
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:alphabetical_only": {
+      "feature": {
+        "passed": false,
+        "tests_run": 6,
+        "failing_tests": [
+          "test_category_match_and_multi_token",
+          "test_exact_beats_prefix_beats_substring",
+          "test_rating_threshold_and_tiebreaks",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:ignores_filters_and_rating": {
+      "feature": {
+        "passed": false,
+        "tests_run": 6,
+        "failing_tests": [
+          "test_filters",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:substring_only": {
+      "feature": {
+        "passed": false,
+        "tests_run": 6,
+        "failing_tests": [
+          "test_category_match_and_multi_token",
+          "test_exact_beats_prefix_beats_substring",
+          "test_rating_threshold_and_tiebreaks",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    }
+  },
+  "python": "3.12.3"
+}

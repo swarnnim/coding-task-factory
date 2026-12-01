@@ -1,0 +1,131 @@
+{
+  "package": "loyalty-014",
+  "archetype": "loyalty",
+  "seed": 14,
+  "ok": true,
+  "expectations": [
+    {
+      "label": "starter fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "starter passes regression tests",
+      "ok": true
+    },
+    {
+      "label": "reference passes feature tests",
+      "ok": true
+    },
+    {
+      "label": "reference passes regression tests",
+      "ok": true
+    },
+    {
+      "label": "mutant earns_on_pre_redemption fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "mutant ignores_min_and_max fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "mutant proportional_earn fails feature tests",
+      "ok": true
+    }
+  ],
+  "variants": {
+    "starter": {
+      "feature": {
+        "passed": false,
+        "tests_run": 9,
+        "failing_tests": [
+          "test_earn_full_hundreds_only",
+          "test_earn_on_payable_after_redemption",
+          "test_negative_amounts_raise",
+          "test_redeem_below_minimum_raises",
+          "test_redeem_exactly_at_minimum",
+          "test_redeem_more_than_balance_raises",
+          "test_redemption_capped_by_percent",
+          "test_zero_subtotal",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "reference": {
+      "feature": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:earns_on_pre_redemption": {
+      "feature": {
+        "passed": false,
+        "tests_run": 9,
+        "failing_tests": [
+          "test_earn_on_payable_after_redemption",
+          "test_redeem_exactly_at_minimum",
+          "test_redemption_capped_by_percent",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:ignores_min_and_max": {
+      "feature": {
+        "passed": false,
+        "tests_run": 9,
+        "failing_tests": [
+          "test_redeem_below_minimum_raises",
+          "test_redemption_capped_by_percent",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    },
+    "mutant:proportional_earn": {
+      "feature": {
+        "passed": false,
+        "tests_run": 9,
+        "failing_tests": [
+          "test_earn_full_hundreds_only",
+          "test_randomised_cases_match_oracle"
+        ],
+        "returncode": 1
+      },
+      "regression": {
+        "passed": true,
+        "tests_run": 9,
+        "failing_tests": [],
+        "returncode": 0
+      }
+    }
+  },
+  "python": "3.12.3"
+}

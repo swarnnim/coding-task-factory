@@ -1,0 +1,45 @@
+{
+  "id": "loyalty-014",
+  "title": "Loyalty points earn and redeem",
+  "archetype": "loyalty",
+  "seed": 14,
+  "difficulty": "medium",
+  "base_repo": "shopcore",
+  "starting_version": "1.0.0",
+  "parameters": {
+    "earn_per_100": 15,
+    "point_value": 2.0,
+    "min_redeem_points": 50,
+    "max_redeem_percent": 30
+  },
+  "heldout_seed": 1430639668,
+  "example": {
+    "subtotal": 2000.0,
+    "points_balance": 500,
+    "redeem_points": 50,
+    "redeem_value": 100.0,
+    "points_used": 50,
+    "payable": 1900.0,
+    "points_earned": 285,
+    "new_balance": 735
+  },
+  "anti_shortcut": [
+    "Feature tests include seeded randomised held-out cases checked against an independent oracle; hardcoding the worked example fails.",
+    "Tests assert behaviour (amounts, ordering, dicts, raised errors), not source-code strings.",
+    "Boundary cases pin every threshold edge (at / below / above).",
+    "Mutant implementations prove the tests detect plausible wrong behaviour.",
+    "Regression tests protect all base shopcore behaviour."
+  ],
+  "mutants": {
+    "ignores_min_and_max": "Redeems every requested point, ignoring the minimum redemption and the percent-of-subtotal cap.",
+    "earns_on_pre_redemption": "Earns points on the pre-redemption subtotal instead of the payable amount.",
+    "proportional_earn": "Earns proportionally (rounded) instead of per full INR 100 of payable amount."
+  },
+  "harbor": {
+    "instruction": "instruction.md",
+    "config": "task.toml",
+    "environment": "environment/Dockerfile (starter shopcore at /app)",
+    "solution": "solution/solve.sh (installs reference feature.py)",
+    "verifier": "tests/test.sh (unittest feature + regression)"
+  }
+}

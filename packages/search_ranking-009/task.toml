@@ -1,0 +1,31 @@
+# Harbor task configuration (schema 1.4)
+# Docs: https://docs.harborframework.com/tasks/configuration
+schema_version = "1.4"
+
+[task]
+name = "sam10/search_ranking-009"
+version = "1.0.0"
+description = "Ranked product search with relevance scoring"
+keywords = ["python", "search", "ranking", "relevance"]
+authors = [{ name = "Sam10 (Coding Task Factory)" }]
+
+[metadata]
+difficulty = "hard"
+category = "programming"
+archetype = "search_ranking"
+base_repo = "shopcore"
+base_repo_version = "1.0.0"
+generated_by = "coding-task-factory"
+
+[agent]
+timeout_sec = 900.0
+
+[verifier]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+workdir = "/app"
