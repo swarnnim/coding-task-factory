@@ -1,0 +1,124 @@
+{
+  "package": "table-009",
+  "manifest": {
+    "name": "table-009",
+    "archetype": "table",
+    "seed": 9,
+    "title": "Table column aligner",
+    "function": "align_columns",
+    "difficulty": "medium",
+    "repository": "pallets/click",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "base_version": "8.5.1",
+    "harbor_version": "0.25.0",
+    "params": {
+      "padding": 2,
+      "default_align": "center",
+      "header_separator": false,
+      "separator_char": "=",
+      "max_width": null,
+      "truncate_marker": "\u2026"
+    },
+    "test_file": "test_table.py",
+    "mutants": [
+      "hardcoded_sample",
+      "partial_rule"
+    ],
+    "randomised_oracle_cases": 40,
+    "generated_by": "coding-task-factory/click_factory (deterministic Python, no LLM at generation time)"
+  },
+  "structure": {
+    "missing": [],
+    "task_toml_parses": true,
+    "base_commit_in_toml": true,
+    "vendored_base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "dockerfile_no_editable_install": true,
+    "dockerfile_from_python312": true,
+    "complete": true
+  },
+  "baseline": {
+    "exit_code": 2,
+    "summary": "1 error in 0.81s",
+    "counts": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 1,
+      "xfailed": 0
+    },
+    "seconds": 1.6,
+    "expectation_met": true
+  },
+  "solve_sh": {
+    "exit_code": 0,
+    "output": "reference implementation installed to /tmp/click-validate-3h9ezuqi/app/src/click/_taskfeat.py",
+    "idempotent": true
+  },
+  "test_counts": {
+    "collected_nodes": 15,
+    "test_functions": 15,
+    "boundary_edge_error_functions": 11,
+    "randomised_oracle_cases": 40
+  },
+  "reference": {
+    "exit_code": 0,
+    "summary": "14 passed, 1 skipped in 0.37s",
+    "counts": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "xfailed": 0
+    },
+    "seconds": 1.2,
+    "expectation_met": true
+  },
+  "upstream": {
+    "exit_code": 0,
+    "summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.29s",
+    "counts": {
+      "passed": 2434,
+      "failed": 0,
+      "skipped": 24,
+      "errors": 0,
+      "xfailed": 1
+    },
+    "seconds": 25.0,
+    "expectation_met": true
+  },
+  "mutants": {
+    "hardcoded_sample": {
+      "exit_code": 1,
+      "summary": "8 failed, 6 passed, 1 skipped in 0.52s",
+      "counts": {
+        "passed": 6,
+        "failed": 8,
+        "skipped": 1,
+        "errors": 0,
+        "xfailed": 0
+      },
+      "seconds": 1.3,
+      "expectation_met": true,
+      "caught_by_failed_tests": 8
+    },
+    "partial_rule": {
+      "exit_code": 1,
+      "summary": "7 failed, 7 passed, 1 skipped in 0.49s",
+      "counts": {
+        "passed": 7,
+        "failed": 7,
+        "skipped": 1,
+        "errors": 0,
+        "xfailed": 0
+      },
+      "seconds": 1.2,
+      "expectation_met": true,
+      "caught_by_failed_tests": 7
+    }
+  },
+  "expectations": {
+    "met": 9,
+    "total": 9,
+    "all_met": true
+  }
+}

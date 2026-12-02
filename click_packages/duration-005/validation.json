@@ -1,0 +1,125 @@
+{
+  "package": "duration-005",
+  "manifest": {
+    "name": "duration-005",
+    "archetype": "duration",
+    "seed": 5,
+    "title": "Duration parser",
+    "function": "parse_duration",
+    "difficulty": "hard",
+    "repository": "pallets/click",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "base_version": "8.5.1",
+    "harbor_version": "0.25.0",
+    "params": {
+      "include_weeks": false,
+      "include_days": false,
+      "compound": true,
+      "whitespace": false,
+      "allow_fraction": true,
+      "require_descending": true,
+      "case_sensitive_units": true
+    },
+    "test_file": "test_duration.py",
+    "mutants": [
+      "hardcoded_sample",
+      "partial_rule"
+    ],
+    "randomised_oracle_cases": 40,
+    "generated_by": "coding-task-factory/click_factory (deterministic Python, no LLM at generation time)"
+  },
+  "structure": {
+    "missing": [],
+    "task_toml_parses": true,
+    "base_commit_in_toml": true,
+    "vendored_base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "dockerfile_no_editable_install": true,
+    "dockerfile_from_python312": true,
+    "complete": true
+  },
+  "baseline": {
+    "exit_code": 2,
+    "summary": "1 error in 0.48s",
+    "counts": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 1,
+      "xfailed": 0
+    },
+    "seconds": 1.2,
+    "expectation_met": true
+  },
+  "solve_sh": {
+    "exit_code": 0,
+    "output": "reference implementation installed to /tmp/click-validate-sqxg7n0e/app/src/click/_taskfeat.py",
+    "idempotent": true
+  },
+  "test_counts": {
+    "collected_nodes": 17,
+    "test_functions": 17,
+    "boundary_edge_error_functions": 16,
+    "randomised_oracle_cases": 40
+  },
+  "reference": {
+    "exit_code": 0,
+    "summary": "17 passed in 0.29s",
+    "counts": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "xfailed": 0
+    },
+    "seconds": 1.3,
+    "expectation_met": true
+  },
+  "upstream": {
+    "exit_code": 0,
+    "summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.38s",
+    "counts": {
+      "passed": 2434,
+      "failed": 0,
+      "skipped": 24,
+      "errors": 0,
+      "xfailed": 1
+    },
+    "seconds": 24.6,
+    "expectation_met": true
+  },
+  "mutants": {
+    "hardcoded_sample": {
+      "exit_code": 1,
+      "summary": "16 failed, 1 passed in 0.73s",
+      "counts": {
+        "passed": 1,
+        "failed": 16,
+        "skipped": 0,
+        "errors": 0,
+        "xfailed": 0
+      },
+      "seconds": 1.7,
+      "expectation_met": true,
+      "caught_by_failed_tests": 16
+    },
+    "partial_rule": {
+      "exit_code": 1,
+      "summary": "9 failed, 8 passed in 0.51s",
+      "counts": {
+        "passed": 8,
+        "failed": 9,
+        "skipped": 0,
+        "errors": 0,
+        "xfailed": 0
+      },
+      "seconds": 1.3,
+      "expectation_met": true,
+      "caught_by_failed_tests": 9
+    }
+  },
+  "expectations": {
+    "met": 9,
+    "total": 9,
+    "all_met": true
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "table-009",
+  "archetype": "table",
+  "seed": 9,
+  "title": "Table column aligner",
+  "function": "align_columns",
+  "difficulty": "medium",
+  "repository": "pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_version": "8.5.1",
+  "harbor_version": "0.25.0",
+  "params": {
+    "padding": 2,
+    "default_align": "center",
+    "header_separator": false,
+    "separator_char": "=",
+    "max_width": null,
+    "truncate_marker": "\u2026"
+  },
+  "test_file": "test_table.py",
+  "mutants": [
+    "hardcoded_sample",
+    "partial_rule"
+  ],
+  "randomised_oracle_cases": 40,
+  "generated_by": "coding-task-factory/click_factory (deterministic Python, no LLM at generation time)"
+}

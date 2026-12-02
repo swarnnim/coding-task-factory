@@ -1,0 +1,45 @@
+# Harbor task configuration (schema 1.4)
+# Docs: https://docs.harborframework.com/tasks/configuration
+schema_version = "1.4"
+
+# The separate verifier container receives the agent's click package
+# tree at its original path, so tests grade the agent's code.
+artifacts = ["/app/src/click"]
+
+[task]
+name = "sam10/progress-003"
+version = "1.0.0"
+description = "Progress-bar text formatter for pallets/click 8.5.1"
+keywords = ["python", "click", "feature-development", "progress"]
+authors = [{ name = "Swarnnim Agnihotri (team Sam10)" }]
+
+[metadata]
+difficulty = "easy"
+category = "programming"
+archetype = "progress"
+repository = "pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_version = "8.5.1"
+harbor_version = "0.25.0"
+generated_by = "coding-task-factory/click_factory"
+param_brackets = "()"
+param_default_width = 10
+param_empty_char = "\u2591"
+param_fill_char = "\u2588"
+param_out_of_range = "error"
+param_percent_decimals = 0
+param_percent_position = "before"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+workdir = "/app"

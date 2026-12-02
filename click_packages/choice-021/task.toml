@@ -1,0 +1,41 @@
+# Harbor task configuration (schema 1.4)
+# Docs: https://docs.harborframework.com/tasks/configuration
+schema_version = "1.4"
+
+# The separate verifier container receives the agent's click package
+# tree at its original path, so tests grade the agent's code.
+artifacts = ["/app/src/click"]
+
+[task]
+name = "sam10/choice-021"
+version = "1.0.0"
+description = "Choice alias resolver for pallets/click 8.5.1"
+keywords = ["python", "click", "feature-development", "choice"]
+authors = [{ name = "Swarnnim Agnihotri (team Sam10)" }]
+
+[metadata]
+difficulty = "medium"
+category = "programming"
+archetype = "choice"
+repository = "pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_version = "8.5.1"
+harbor_version = "0.25.0"
+generated_by = "coding-task-factory/click_factory"
+param_alias_precedence = "choice_first"
+param_case_sensitive = true
+param_prefix_match = false
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+workdir = "/app"

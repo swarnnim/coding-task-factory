@@ -1,0 +1,45 @@
+# Harbor task configuration (schema 1.4)
+# Docs: https://docs.harborframework.com/tasks/configuration
+schema_version = "1.4"
+
+# The separate verifier container receives the agent's click package
+# tree at its original path, so tests grade the agent's code.
+artifacts = ["/app/src/click"]
+
+[task]
+name = "sam10/duration-005"
+version = "1.0.0"
+description = "Duration parser for pallets/click 8.5.1"
+keywords = ["python", "click", "feature-development", "duration"]
+authors = [{ name = "Swarnnim Agnihotri (team Sam10)" }]
+
+[metadata]
+difficulty = "hard"
+category = "programming"
+archetype = "duration"
+repository = "pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_version = "8.5.1"
+harbor_version = "0.25.0"
+generated_by = "coding-task-factory/click_factory"
+param_allow_fraction = true
+param_case_sensitive_units = true
+param_compound = true
+param_include_days = false
+param_include_weeks = false
+param_require_descending = true
+param_whitespace = false
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+workdir = "/app"

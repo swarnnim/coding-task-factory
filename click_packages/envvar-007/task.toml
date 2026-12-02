@@ -1,0 +1,42 @@
+# Harbor task configuration (schema 1.4)
+# Docs: https://docs.harborframework.com/tasks/configuration
+schema_version = "1.4"
+
+# The separate verifier container receives the agent's click package
+# tree at its original path, so tests grade the agent's code.
+artifacts = ["/app/src/click"]
+
+[task]
+name = "sam10/envvar-007"
+version = "1.0.0"
+description = "Environment-variable resolution helper for pallets/click 8.5.1"
+keywords = ["python", "click", "feature-development", "envvar"]
+authors = [{ name = "Swarnnim Agnihotri (team Sam10)" }]
+
+[metadata]
+difficulty = "medium"
+category = "programming"
+archetype = "envvar"
+repository = "pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_version = "8.5.1"
+harbor_version = "0.25.0"
+generated_by = "coding-task-factory/click_factory"
+param_case_mode = "preserve"
+param_empty_as_missing = true
+param_fallback_order = "prefix_first"
+param_joiner = "-"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+workdir = "/app"

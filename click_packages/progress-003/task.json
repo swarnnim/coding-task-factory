@@ -1,0 +1,28 @@
+{
+  "name": "progress-003",
+  "archetype": "progress",
+  "seed": 3,
+  "title": "Progress-bar text formatter",
+  "function": "format_progress",
+  "difficulty": "easy",
+  "repository": "pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_version": "8.5.1",
+  "harbor_version": "0.25.0",
+  "params": {
+    "fill_char": "\u2588",
+    "empty_char": "\u2591",
+    "percent_decimals": 0,
+    "out_of_range": "error",
+    "percent_position": "before",
+    "brackets": "()",
+    "default_width": 10
+  },
+  "test_file": "test_progress.py",
+  "mutants": [
+    "hardcoded_sample",
+    "partial_rule"
+  ],
+  "randomised_oracle_cases": 40,
+  "generated_by": "coding-task-factory/click_factory (deterministic Python, no LLM at generation time)"
+}

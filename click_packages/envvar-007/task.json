@@ -1,0 +1,25 @@
+{
+  "name": "envvar-007",
+  "archetype": "envvar",
+  "seed": 7,
+  "title": "Environment-variable resolution helper",
+  "function": "resolve_envvar",
+  "difficulty": "medium",
+  "repository": "pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_version": "8.5.1",
+  "harbor_version": "0.25.0",
+  "params": {
+    "case_mode": "preserve",
+    "empty_as_missing": true,
+    "joiner": "-",
+    "fallback_order": "prefix_first"
+  },
+  "test_file": "test_envvar.py",
+  "mutants": [
+    "hardcoded_sample",
+    "partial_rule"
+  ],
+  "randomised_oracle_cases": 40,
+  "generated_by": "coding-task-factory/click_factory (deterministic Python, no LLM at generation time)"
+}

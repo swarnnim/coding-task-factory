@@ -1,0 +1,42 @@
+# Harbor task configuration (schema 1.4)
+# Docs: https://docs.harborframework.com/tasks/configuration
+schema_version = "1.4"
+
+# The separate verifier container receives the agent's click package
+# tree at its original path, so tests grade the agent's code.
+artifacts = ["/app/src/click"]
+
+[task]
+name = "sam10/optsummary-011"
+version = "1.0.0"
+description = "Option summary ordering for help output for pallets/click 8.5.1"
+keywords = ["python", "click", "feature-development", "optsummary"]
+authors = [{ name = "Swarnnim Agnihotri (team Sam10)" }]
+
+[metadata]
+difficulty = "medium"
+category = "programming"
+archetype = "optsummary"
+repository = "pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_version = "8.5.1"
+harbor_version = "0.25.0"
+generated_by = "coding-task-factory/click_factory"
+param_include_hidden = false
+param_marker = "(required)"
+param_required_first = false
+param_sort_mode = "declaration"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+workdir = "/app"

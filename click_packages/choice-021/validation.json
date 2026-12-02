@@ -1,0 +1,121 @@
+{
+  "package": "choice-021",
+  "manifest": {
+    "name": "choice-021",
+    "archetype": "choice",
+    "seed": 21,
+    "title": "Choice alias resolver",
+    "function": "resolve_choice",
+    "difficulty": "medium",
+    "repository": "pallets/click",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "base_version": "8.5.1",
+    "harbor_version": "0.25.0",
+    "params": {
+      "case_sensitive": true,
+      "prefix_match": false,
+      "alias_precedence": "choice_first"
+    },
+    "test_file": "test_choice.py",
+    "mutants": [
+      "hardcoded_sample",
+      "partial_rule"
+    ],
+    "randomised_oracle_cases": 40,
+    "generated_by": "coding-task-factory/click_factory (deterministic Python, no LLM at generation time)"
+  },
+  "structure": {
+    "missing": [],
+    "task_toml_parses": true,
+    "base_commit_in_toml": true,
+    "vendored_base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "dockerfile_no_editable_install": true,
+    "dockerfile_from_python312": true,
+    "complete": true
+  },
+  "baseline": {
+    "exit_code": 2,
+    "summary": "1 error in 0.59s",
+    "counts": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 1,
+      "xfailed": 0
+    },
+    "seconds": 1.6,
+    "expectation_met": true
+  },
+  "solve_sh": {
+    "exit_code": 0,
+    "output": "reference implementation installed to /tmp/click-validate-pjckhxru/app/src/click/_taskfeat.py",
+    "idempotent": true
+  },
+  "test_counts": {
+    "collected_nodes": 15,
+    "test_functions": 15,
+    "boundary_edge_error_functions": 11,
+    "randomised_oracle_cases": 40
+  },
+  "reference": {
+    "exit_code": 0,
+    "summary": "15 passed in 0.21s",
+    "counts": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "xfailed": 0
+    },
+    "seconds": 1.1,
+    "expectation_met": true
+  },
+  "upstream": {
+    "exit_code": 0,
+    "summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 23.59s",
+    "counts": {
+      "passed": 2434,
+      "failed": 0,
+      "skipped": 24,
+      "errors": 0,
+      "xfailed": 1
+    },
+    "seconds": 27.8,
+    "expectation_met": true
+  },
+  "mutants": {
+    "hardcoded_sample": {
+      "exit_code": 1,
+      "summary": "6 failed, 9 passed in 0.58s",
+      "counts": {
+        "passed": 9,
+        "failed": 6,
+        "skipped": 0,
+        "errors": 0,
+        "xfailed": 0
+      },
+      "seconds": 1.6,
+      "expectation_met": true,
+      "caught_by_failed_tests": 6
+    },
+    "partial_rule": {
+      "exit_code": 1,
+      "summary": "5 failed, 10 passed in 0.31s",
+      "counts": {
+        "passed": 10,
+        "failed": 5,
+        "skipped": 0,
+        "errors": 0,
+        "xfailed": 0
+      },
+      "seconds": 1.0,
+      "expectation_met": true,
+      "caught_by_failed_tests": 5
+    }
+  },
+  "expectations": {
+    "met": 9,
+    "total": 9,
+    "all_met": true
+  }
+}
