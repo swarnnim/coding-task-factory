@@ -25,14 +25,46 @@
       "ok": true
     },
     {
+      "label": "mutant hardcoded_sample passes regression tests",
+      "ok": true
+    },
+    {
       "label": "mutant ignores_eligibility fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "mutant ignores_eligibility passes regression tests",
       "ok": true
     },
     {
       "label": "mutant strict_threshold_no_expiry fails feature tests",
       "ok": true
+    },
+    {
+      "label": "mutant strict_threshold_no_expiry passes regression tests",
+      "ok": true
     }
   ],
+  "fail_to_pass": [
+    "test_cap_is_enforced",
+    "test_empty_cart",
+    "test_exactly_at_min_spend_qualifies",
+    "test_ineligible_category_does_not_count",
+    "test_invalid_and_case_insensitive_code",
+    "test_mixed_cart_discounts_eligible_only",
+    "test_one_rupee_below_min_spend_fails",
+    "test_order_after_expiry_is_rejected",
+    "test_order_on_expiry_date_is_valid",
+    "test_randomised_cases_match_oracle"
+  ],
+  "fail_to_pass_count": 10,
+  "pass_to_pass_count": 9,
+  "mutants_caught_by_count": {
+    "hardcoded_sample": 6,
+    "ignores_eligibility": 2,
+    "strict_threshold_no_expiry": 3
+  },
+  "discrimination": 2,
   "variants": {
     "starter": {
       "feature": {
@@ -78,15 +110,11 @@
         "passed": false,
         "tests_run": 10,
         "failing_tests": [
-          "test_cap_is_enforced",
           "test_empty_cart",
           "test_exactly_at_min_spend_qualifies",
           "test_ineligible_category_does_not_count",
-          "test_invalid_and_case_insensitive_code",
-          "test_mixed_cart_discounts_eligible_only",
           "test_one_rupee_below_min_spend_fails",
           "test_order_after_expiry_is_rejected",
-          "test_order_on_expiry_date_is_valid",
           "test_randomised_cases_match_oracle"
         ],
         "returncode": 1

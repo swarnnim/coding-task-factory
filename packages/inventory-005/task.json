@@ -30,7 +30,7 @@
     "complete": true
   },
   "anti_shortcut": [
-    "Feature tests include seeded randomised held-out cases checked against an independent oracle; hardcoding the worked example fails.",
+    "Feature tests include seeded randomised held-out cases checked against a separately written oracle; hardcoding the worked example fails.",
     "Tests assert behaviour (amounts, ordering, dicts, raised errors), not source-code strings.",
     "Boundary cases pin every threshold edge (at / below / above).",
     "Mutant implementations prove the tests detect plausible wrong behaviour.",
@@ -46,6 +46,6 @@
     "config": "task.toml",
     "environment": "environment/Dockerfile (starter shopcore at /app)",
     "solution": "solution/solve.sh (installs reference feature.py)",
-    "verifier": "tests/test.sh (unittest feature + regression)"
+    "verifier": "tests/test.sh (runs feature + regression suites; writes Harbor reward to /logs/verifier/reward.txt and reward.json)"
   }
 }

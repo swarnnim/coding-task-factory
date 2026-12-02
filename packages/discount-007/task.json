@@ -16,17 +16,27 @@
   },
   "heldout_seed": 3999267843,
   "example": {
-    "cart": "1 x Wireless Headphones (SKU-001, electronics, 2999) + 1 x Cotton T-Shirt (SKU-003, clothing, 799)",
-    "subtotal": 3798.0,
-    "eligible_subtotal": 799.0,
+    "cart": "1 x Running Shoes (SKU-004, clothing, 2499 each) + 1 x Wireless Headphones (SKU-001, electronics, 2999)",
+    "subtotal": 5498.0,
+    "eligible_subtotal": 2499.0,
+    "raw_discount_amount": 374.85,
     "order_date": "2026-12-01",
-    "applied": false,
-    "discount_amount": 0.0,
-    "final_total": 3798.0,
-    "reason": "below_min_spend"
+    "applied": true,
+    "discount_amount": 300.0,
+    "final_total": 5198.0,
+    "reason": "applied",
+    "rejection": {
+      "cart": "1 x Wireless Headphones (SKU-001, electronics, 2999)",
+      "subtotal": 2999.0,
+      "eligible_subtotal": 0.0,
+      "applied": false,
+      "discount_amount": 0.0,
+      "final_total": 2999.0,
+      "reason": "below_min_spend"
+    }
   },
   "anti_shortcut": [
-    "Feature tests include seeded randomised held-out cases checked against an independent oracle; hardcoding the worked example fails.",
+    "Feature tests include seeded randomised held-out cases checked against a separately written oracle; hardcoding the worked example fails.",
     "Tests assert behaviour (amounts, ordering, dicts, raised errors), not source-code strings.",
     "Boundary cases pin every threshold edge (at / below / above).",
     "Mutant implementations prove the tests detect plausible wrong behaviour.",
@@ -42,6 +52,6 @@
     "config": "task.toml",
     "environment": "environment/Dockerfile (starter shopcore at /app)",
     "solution": "solution/solve.sh (installs reference feature.py)",
-    "verifier": "tests/test.sh (unittest feature + regression)"
+    "verifier": "tests/test.sh (runs feature + regression suites; writes Harbor reward to /logs/verifier/reward.txt and reward.json)"
   }
 }

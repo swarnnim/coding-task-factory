@@ -25,14 +25,46 @@
       "ok": true
     },
     {
+      "label": "mutant flat_shipping_only passes regression tests",
+      "ok": true
+    },
+    {
       "label": "mutant tax_before_discount fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "mutant tax_before_discount passes regression tests",
       "ok": true
     },
     {
       "label": "mutant threshold_pre_discount_strict fails feature tests",
       "ok": true
+    },
+    {
+      "label": "mutant threshold_pre_discount_strict passes regression tests",
+      "ok": true
     }
   ],
+  "fail_to_pass": [
+    "test_discount_drops_below_threshold",
+    "test_discount_lands_exactly_on_threshold",
+    "test_discount_larger_than_subtotal",
+    "test_empty_cart",
+    "test_exactly_at_free_shipping_threshold",
+    "test_exactly_included_items_no_extra_fee",
+    "test_per_item_fee_beyond_included",
+    "test_tax_uses_discounted_amount",
+    "test_unknown_region_raises",
+    "test_randomised_cases_match_oracle"
+  ],
+  "fail_to_pass_count": 10,
+  "pass_to_pass_count": 9,
+  "mutants_caught_by_count": {
+    "flat_shipping_only": 5,
+    "tax_before_discount": 5,
+    "threshold_pre_discount_strict": 3
+  },
+  "discrimination": 3,
   "variants": {
     "starter": {
       "feature": {

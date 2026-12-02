@@ -61,7 +61,8 @@ class TestPackageCompleteness(unittest.TestCase):
             with open(os.path.join(out, "task.toml"), encoding="utf-8") as fh:
                 toml = fh.read()
             for marker in ('schema_version = "1.4"', "[task]", "[metadata]",
-                           "[agent]", "[verifier]", "[environment]"):
+                           "[agent]", "[verifier]", "[environment]",
+                           'environment_mode = "shared"'):
                 self.assertIn(marker, toml)
 
 
@@ -74,6 +75,52 @@ class TestValidatorExpectations(unittest.TestCase):
             self.assertTrue(report["ok"], report["expectations"])
             self.assertTrue(os.path.exists(os.path.join(out, "VALIDATION.md")))
             self.assertTrue(os.path.exists(os.path.join(out, "validation.json")))
+
+
+class TestHarborRewardAndSafety(unittest.TestCase):
+    def test_generated_test_sh_writes_harbor_reward(self):
+        # Harbor grades by /logs/verifier/reward.txt; a verifier that
+        # writes no reward file scores 0, so the generated test.sh must
+        # write both reward.txt and the reward.json breakdown.
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "pkg")
+            generate_package("discount", 3, out)
+            with open(os.path.join(out, "tests", "test.sh"), encoding="utf-8") as fh:
+                test_sh = fh.read()
+            self.assertIn("/logs/verifier/reward.txt", test_sh)
+            self.assertIn("/logs/verifier/reward.json", test_sh)
+
+    def test_validator_enforces_mutant_regression(self):
+        # Mutants must fail feature tests AND pass regression tests;
+        # the validator must enforce both, and report the dataset
+        # metrics (FAIL_TO_PASS / PASS_TO_PASS / discrimination).
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "pkg")
+            generate_package("inventory", 4, out)
+            report = validate_package(out)
+            labels = [e["label"] for e in report["expectations"]]
+            mutant_regression = [label for label in labels
+                                 if label.startswith("mutant ")
+                                 and label.endswith("passes regression tests")]
+            self.assertEqual(len(mutant_regression), 3, labels)
+            self.assertTrue(report["ok"], report["expectations"])
+            self.assertGreater(report["fail_to_pass_count"], 0)
+            self.assertEqual(report["pass_to_pass_count"], 9)
+            self.assertGreaterEqual(report["discrimination"], 1)
+
+    def test_generate_refuses_out_of_tree_overwrite(self):
+        # A non-empty directory outside packages/ must not be silently
+        # deleted by generation; force=True is the explicit override.
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "existing")
+            os.makedirs(out)
+            with open(os.path.join(out, "keep.txt"), "w", encoding="utf-8") as fh:
+                fh.write("do not delete")
+            with self.assertRaises(ValueError):
+                generate_package("discount", 3, out)
+            self.assertTrue(os.path.exists(os.path.join(out, "keep.txt")))
+            generate_package("discount", 3, out, force=True)
+            self.assertTrue(os.path.exists(os.path.join(out, "task.json")))
 
 
 if __name__ == "__main__":

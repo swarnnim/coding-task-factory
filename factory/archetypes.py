@@ -10,7 +10,7 @@ Each archetype provides:
   mutants(params)         -> {name: (description, feature.py code)}
   feature_tests(params, heldout_seed) -> tests/test_feature.py code
 
-The oracle logic in each feature-test file is an independent
+The oracle logic in each feature-test file is a separately written
 re-implementation of the rules in TASK.md, and the tests include
 seeded randomised held-out cases, so hardcoding the worked example
 or the visible cases cannot pass.
@@ -25,6 +25,21 @@ def _rng(archetype, seed):
 
 def _money(v):
     return round(v + 1e-9, 2)
+
+
+# Sample catalog mirrored from factory/base.py SAMPLE_CATALOG, used to
+# build worked examples without importing the generated package.
+# (sku, name, category, price, stock, rating)
+_EXAMPLE_CATALOG = [
+    ("SKU-001", "Wireless Headphones", "electronics", 2999.0, 12, 4.5),
+    ("SKU-002", "Bluetooth Speaker", "electronics", 1499.0, 0, 4.2),
+    ("SKU-003", "Cotton T-Shirt", "clothing", 799.0, 40, 4.0),
+    ("SKU-004", "Running Shoes", "clothing", 2499.0, 8, 4.7),
+    ("SKU-005", "Steel Water Bottle", "home", 599.0, 25, 4.3),
+    ("SKU-006", "Desk Lamp", "home", 1199.0, 5, 3.9),
+    ("SKU-007", "Notebook Pack", "stationery", 349.0, 100, 4.8),
+    ("SKU-008", "Gel Pen Set", "stationery", 199.0, 60, 4.1),
+]
 
 
 # ---------------------------------------------------------------- discount
@@ -65,20 +80,50 @@ def discount_oracle(params, subtotal, eligible_subtotal, code, order_date):
 
 
 def discount_example(params):
-    # Worked example on the sample catalog: 1x SKU-001 (electronics 2999)
-    # + 1x SKU-003 (clothing 799) -> subtotal 3798.
-    subtotal = 3798.0
-    eligible = {"electronics": 2999.0, "clothing": 799.0}.get(params["eligible_category"], 0.0)
-    result = discount_oracle(params, subtotal, eligible, params["code"], "2026-12-01")
-    return {"cart": "1 x Wireless Headphones (SKU-001, electronics, 2999) + "
-                      "1 x Cotton T-Shirt (SKU-003, clothing, 799)",
-            "subtotal": subtotal, "eligible_subtotal": eligible,
-            "order_date": "2026-12-01", **result}
+    # Worked example built from the sample catalog so the discount
+    # actually applies: enough of an eligible product to clear the
+    # minimum spend (and to exceed the cap when one is set, so the cap
+    # is visible in the arithmetic), plus one ineligible item showing
+    # that only the eligible subtotal counts. A second mini-example
+    # shows the below-minimum rejection.
+    eligible_items = [p for p in _EXAMPLE_CATALOG if p[2] == params["eligible_category"]]
+    sku, name, _cat, price, _stock, _rating = max(eligible_items, key=lambda p: p[3])
+    qty = math.ceil(params["min_spend"] / price)
+    if params["cap"] is not None:
+        qty = max(qty, math.ceil((params["cap"] * 100.0 / params["percent"] + 1) / price))
+    qty = min(qty, 12)
+    ineligible = next(p for p in _EXAMPLE_CATALOG if p[2] != params["eligible_category"])
+    eligible_subtotal = _money(price * qty)
+    subtotal = _money(eligible_subtotal + ineligible[3])
+    result = discount_oracle(params, subtotal, eligible_subtotal,
+                             params["code"], "2026-12-01")
+    raw_discount = _money(eligible_subtotal * params["percent"] / 100.0)
+    rejection = discount_oracle(params, ineligible[3], 0.0,
+                                params["code"], "2026-12-01")
+    return {"cart": f"{qty} x {name} ({sku}, {params['eligible_category']}, "
+                      f"{price:.0f} each) + 1 x {ineligible[1]} ({ineligible[0]}, "
+                      f"{ineligible[2]}, {ineligible[3]:.0f})",
+            "subtotal": subtotal, "eligible_subtotal": eligible_subtotal,
+            "raw_discount_amount": raw_discount,
+            "order_date": "2026-12-01", **result,
+            "rejection": {"cart": f"1 x {ineligible[1]} ({ineligible[0]}, "
+                                   f"{ineligible[2]}, {ineligible[3]:.0f})",
+                          "subtotal": ineligible[3], "eligible_subtotal": 0.0,
+                          **rejection}}
 
 
 def discount_task_md(params, ex):
     cap_line = (f"- The discount is capped at INR {params['cap']}." if params["cap"] is not None
                 else "- There is no cap on the discount amount.")
+    if params["cap"] is not None and ex["raw_discount_amount"] > params["cap"]:
+        cap_note = (f" ({params['percent']}% of INR {ex['eligible_subtotal']:.2f} = "
+                    f"INR {ex['raw_discount_amount']:.2f}, capped at INR {params['cap']}.)")
+    elif params["cap"] is not None:
+        cap_note = (f" ({params['percent']}% of INR {ex['eligible_subtotal']:.2f} = "
+                    f"INR {ex['raw_discount_amount']:.2f}, under the INR {params['cap']} cap.)")
+    else:
+        cap_note = f" ({params['percent']}% of INR {ex['eligible_subtotal']:.2f}.)"
+    rej = ex["rejection"]
     return f"""# Add discount code `{params['code']}` to shopcore
 
 ## Context
@@ -105,7 +150,9 @@ apply_discount(cart, code, order_date) -> DiscountResult
 
 ## Worked example
 Cart: {ex['cart']}. Subtotal INR {ex['subtotal']:.2f}, eligible ({params['eligible_category']}) subtotal INR {ex['eligible_subtotal']:.2f}, code `{params['code']}`, order date {ex['order_date']}.
-Result: applied={ex['applied']}, discount_amount=INR {ex['discount_amount']:.2f}, final_total=INR {ex['final_total']:.2f}, reason="{ex['reason']}".
+Result: applied={ex['applied']}, discount_amount=INR {ex['discount_amount']:.2f}, final_total=INR {ex['final_total']:.2f}, reason="{ex['reason']}".{cap_note}
+
+Second example (rejection): cart {rej['cart']}. Eligible ({params['eligible_category']}) subtotal INR {rej['eligible_subtotal']:.2f} is below the INR {params['min_spend']} minimum, so applied={rej['applied']}, discount_amount=INR {rej['discount_amount']:.2f}, final_total=INR {rej['final_total']:.2f}, reason="{rej['reason']}".
 
 ## Acceptance criteria
 - All rules above hold for arbitrary carts, codes and dates — not just the worked example.
@@ -235,7 +282,7 @@ def discount_tests(params, heldout_seed):
     return f'''"""Feature tests for the discount task.
 
 Includes boundary cases plus seeded randomised held-out cases checked
-against an independent oracle re-implementation of the TASK.md rules.
+against a separately written oracle re-implementation of the TASK.md rules.
 Hardcoding the worked example cannot pass the randomised cases.
 """
 import random
@@ -382,17 +429,40 @@ def shipping_oracle(params, subtotal, count, region, discount_amount=0.0):
 
 
 def shipping_example(params):
+    # Primary example: a below-threshold cart with more items than the
+    # included allowance, so the flat fee, the per-item fee and the tax
+    # interaction all appear numerically. A discount is applied when
+    # needed to keep the discounted amount below the free-shipping
+    # threshold. The free-shipping branch is shown as a second case.
     region = sorted(params["tax_rates"])[0]
-    result = shipping_oracle(params, 3798.0, 2, region, 200.0)
-    return {"cart": "1 x Wireless Headphones (2999) + 1 x Cotton T-Shirt (799), "
-                    "discount INR 200 already applied",
-            **result}
+    qty = params["free_items_included"] + 2
+    subtotal = _money(199.0 * qty)  # Gel Pen Set (SKU-008) at INR 199
+    threshold = params["free_shipping_threshold"]
+    discount = _money(subtotal - threshold + 200) if subtotal >= threshold else 0.0
+    result = shipping_oracle(params, subtotal, qty, region, discount)
+    free_result = shipping_oracle(params, 3798.0, 2, region, 200.0)
+    return {"cart": f"{qty} x Gel Pen Set (SKU-008, 199 each)",
+            "count": qty, **result,
+            "free_case": {"cart": "1 x Wireless Headphones (2999) + 1 x Cotton "
+                                   "T-Shirt (799), discount INR 200 already applied",
+                          "count": 2, **free_result}}
 
 
 def shipping_task_md(params, ex):
     rates = ", ".join(f"{k}: {int(v * 100)}%" for k, v in sorted(params["tax_rates"].items()))
     tax_ship = ("Tax is charged on (discounted subtotal + shipping)." if params["tax_on_shipping"]
                 else "Tax is charged on the discounted subtotal only (shipping is not taxed).")
+    discounted = _money(ex["subtotal"] - ex["discount_amount"])
+    extra = ex["count"] - params["free_items_included"]
+    rate_pct = int(params["tax_rates"][ex["region"]] * 100)
+    if params["tax_on_shipping"]:
+        tax_note = (f"tax = {rate_pct}% of (discounted INR {discounted:.2f} + shipping "
+                    f"INR {ex['shipping']:.2f}) = INR {ex['tax']:.2f}")
+    else:
+        tax_note = (f"tax = {rate_pct}% of discounted INR {discounted:.2f} = "
+                    f"INR {ex['tax']:.2f} (shipping not taxed)")
+    free = ex["free_case"]
+    free_discounted = _money(free["subtotal"] - free["discount_amount"])
     return f"""# Add checkout totals (shipping + tax) to shopcore
 
 ## Context
@@ -416,8 +486,11 @@ checkout_total(cart, region, discount_amount=0.0) -> CheckoutResult
 - Empty cart: shipping 0, tax 0, total 0.
 
 ## Worked example
-{ex['cart']}. Region {ex['region']}.
+Cart: {ex['cart']}. Subtotal INR {ex['subtotal']:.2f}, discount INR {ex['discount_amount']:.2f} already applied, so discounted = INR {discounted:.2f} — below the INR {params['free_shipping_threshold']} free-shipping threshold. Region {ex['region']}.
+Shipping = INR {params['shipping_flat']} flat + {extra} x INR {params['per_item_fee']} (items beyond the first {params['free_items_included']}) = INR {ex['shipping']:.2f}; {tax_note}.
 Result: subtotal=INR {ex['subtotal']:.2f}, shipping=INR {ex['shipping']:.2f}, tax=INR {ex['tax']:.2f}, total=INR {ex['total']:.2f}.
+
+Second example (free shipping): {free['cart']}. Discounted = INR {free_discounted:.2f}, at or above the INR {params['free_shipping_threshold']} threshold, so shipping=INR {free['shipping']:.2f}, tax=INR {free['tax']:.2f}, total=INR {free['total']:.2f}.
 
 ## Acceptance criteria
 - Rules hold for arbitrary carts, regions and discounts — especially the discount/shipping/tax interaction (threshold and tax use the discounted amount).
@@ -1034,6 +1107,8 @@ def search_oracle(params, catalog, query, in_stock_only=False, max_price=None):
 
 
 def search_task_md(params, ex):
+    def fmt_scores(pairs):
+        return ", ".join(f"{sku} (score {score})" for sku, score in pairs)
     return f"""# Add ranked search to shopcore
 
 ## Context
@@ -1069,7 +1144,9 @@ products then get bonuses:
 Score descending, then rating descending, then price ascending, then name ascending.
 
 ## Worked example
-Query "{ex['query']}" on the sample catalog returns SKUs in this order: {ex['result_skus']}.
+Query "{ex['query']}" on the sample catalog: the token matches as a substring in seven product names (not in "Cotton T-Shirt"), so every match starts from the substring points and the ordering is decided by the rating/in-stock bonuses and the tie-breaks. It returns, in order: {fmt_scores(ex['result_scores'])}.
+
+Second example: query "{ex['secondary_query']}" returns {fmt_scores(ex['secondary_result_scores'])} — SKU-001 matches "wireless" as an exact name word and "electronics" as a category; SKU-002 matches only the category.
 
 ## Acceptance criteria
 - Ranking, bonuses, filters and tie-breaks hold for arbitrary catalogs and queries.
@@ -1635,23 +1712,28 @@ if __name__ == "__main__":
 # ---------------------------------------------------------------- registry
 
 def _search_example(params):
-    # Build the example with a local copy of the sample catalog data so the
-    # generator does not need to import the generated package.
+    # Build the examples with a local copy of the sample catalog data so
+    # the generator does not need to import the generated package.
+    # Primary query "e" matches as a substring in seven product names,
+    # so the ordering is decided by bonuses and tie-breaks; the
+    # secondary query shows exact-word and category matching.
     class P:
         def __init__(self, sku, name, category, price, stock, rating):
             self.sku, self.name, self.category = sku, name, category
             self.price, self.stock, self.rating = price, stock, rating
-    catalog = [
-        P("SKU-001", "Wireless Headphones", "electronics", 2999.0, 12, 4.5),
-        P("SKU-002", "Bluetooth Speaker", "electronics", 1499.0, 0, 4.2),
-        P("SKU-003", "Cotton T-Shirt", "clothing", 799.0, 40, 4.0),
-        P("SKU-004", "Running Shoes", "clothing", 2499.0, 8, 4.7),
-        P("SKU-005", "Steel Water Bottle", "home", 599.0, 25, 4.3),
-        P("SKU-006", "Desk Lamp", "home", 1199.0, 5, 3.9),
-        P("SKU-007", "Notebook Pack", "stationery", 349.0, 100, 4.8),
-        P("SKU-008", "Gel Pen Set", "stationery", 199.0, 60, 4.1),
-    ]
-    return {"query": "wireless", "result_skus": search_oracle(params, catalog, "wireless")}
+    catalog = [P(*row) for row in _EXAMPLE_CATALOG]
+
+    def scored(query):
+        skus = search_oracle(params, catalog, query)
+        by_sku = {p.sku: p for p in catalog}
+        tokens = query.strip().lower().split()
+        return skus, [[sku, _search_score(params, by_sku[sku], tokens)] for sku in skus]
+
+    skus, scores = scored("e")
+    skus2, scores2 = scored("wireless electronics")
+    return {"query": "e", "result_skus": skus, "result_scores": scores,
+            "secondary_query": "wireless electronics",
+            "secondary_result_skus": skus2, "secondary_result_scores": scores2}
 
 
 ARCHETYPES = {

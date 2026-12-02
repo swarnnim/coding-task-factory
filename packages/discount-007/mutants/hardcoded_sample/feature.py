@@ -19,5 +19,5 @@ def apply_discount(cart, code, order_date):
     if code.strip().upper() != RULES["code"]:
         return DiscountResult(False, 0.0, cart.subtotal(), "invalid_code")
     # Shortcut: return the worked-example numbers.
-    discount = 0.0
+    discount = 300.0
     return DiscountResult(True, discount, round_money(cart.subtotal() - discount), "applied")

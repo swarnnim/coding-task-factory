@@ -33,7 +33,9 @@ products then get bonuses:
 Score descending, then rating descending, then price ascending, then name ascending.
 
 ## Worked example
-Query "wireless" on the sample catalog returns SKUs in this order: ['SKU-001'].
+Query "e" on the sample catalog: the token matches as a substring in seven product names (not in "Cotton T-Shirt"), so every match starts from the substring points and the ordering is decided by the rating/in-stock bonuses and the tie-breaks. It returns, in order: SKU-007 (score 30), SKU-004 (score 30), SKU-001 (score 30), SKU-005 (score 30), SKU-002 (score 30), SKU-008 (score 30), SKU-006 (score 25).
+
+Second example: query "wireless electronics" returns SKU-001 (score 115), SKU-002 (score 15) — SKU-001 matches "wireless" as an exact name word and "electronics" as a category; SKU-002 matches only the category.
 
 ## Acceptance criteria
 - Ranking, bonuses, filters and tie-breaks hold for arbitrary catalogs and queries.

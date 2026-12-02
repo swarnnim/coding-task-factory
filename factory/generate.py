@@ -56,7 +56,7 @@ name = "sam10/{pkg_id}"
 version = "1.0.0"
 description = {_toml_str(title)}
 keywords = [{keywords}]
-authors = [{{ name = "Sam10 (Coding Task Factory)" }}]
+authors = [{{ name = "Swarnnim Agnihotri (team Sam10)" }}]
 
 [metadata]
 difficulty = "{spec['difficulty']}"
@@ -71,6 +71,7 @@ timeout_sec = 900.0
 
 [verifier]
 timeout_sec = 300.0
+environment_mode = "shared"
 
 [environment]
 network_mode = "no-network"
@@ -99,14 +100,30 @@ cp /solution/feature.py /app/shopcore/feature.py
 
 def _test_sh():
     return '''#!/bin/bash
-# Verifier: run feature + regression tests against /app.
-set -e
+# Verifier: run feature + regression tests against /app and write the
+# Harbor reward. Reward 1 only if BOTH suites pass; reward.json carries
+# the graded breakdown (feature / regression pass flags).
+set -u
 cd /app
-python3 -m unittest discover -s /tests -p "test_*.py" -v
+mkdir -p /logs/verifier
+run_suite() {
+  python3 -m unittest discover -s /tests -p "$1" -v > "/tmp/$2.log" 2>&1
+  echo $?
+}
+feature_rc=$(run_suite "test_feature.py" feature)
+regression_rc=$(run_suite "test_regression.py" regression)
+cat /tmp/feature.log /tmp/regression.log
+feature_ok=0; [ "$feature_rc" -eq 0 ] && feature_ok=1
+regression_ok=0; [ "$regression_rc" -eq 0 ] && regression_ok=1
+reward=0; [ "$feature_ok" -eq 1 ] && [ "$regression_ok" -eq 1 ] && reward=1
+echo "$reward" > /logs/verifier/reward.txt
+printf '{"reward": %s, "feature": %s, "regression": %s}\\n' \
+  "$reward" "$feature_ok" "$regression_ok" > /logs/verifier/reward.json
+exit 0
 '''
 
 
-def generate_package(archetype, seed, out_dir):
+def generate_package(archetype, seed, out_dir, force=False):
     if archetype not in ARCHETYPES:
         raise ValueError(f"unknown archetype: {archetype}")
     spec = ARCHETYPES[archetype]
@@ -115,6 +132,17 @@ def generate_package(archetype, seed, out_dir):
     example = spec["example"](params)
     task_md = spec["task_md"](params, example)
     hseed = heldout_seed(archetype, seed)
+
+    # Safety: never silently delete a non-empty directory outside the
+    # packages/ tree (a mistyped --out must not wipe an unrelated tree).
+    resolved = os.path.realpath(out_dir)
+    packages_root = os.path.realpath(os.path.join(ROOT, "packages"))
+    inside_packages = resolved.startswith(packages_root + os.sep)
+    if (os.path.isdir(out_dir) and os.listdir(out_dir)
+            and not inside_packages and not force):
+        raise ValueError(
+            f"refusing to overwrite non-empty directory outside packages/: "
+            f"{out_dir} (pass force=True / --force to override)")
 
     if os.path.exists(out_dir):
         shutil.rmtree(out_dir)
@@ -134,7 +162,7 @@ def generate_package(archetype, seed, out_dir):
         "heldout_seed": hseed,
         "example": example,
         "anti_shortcut": [
-            "Feature tests include seeded randomised held-out cases checked against an independent oracle; hardcoding the worked example fails.",
+            "Feature tests include seeded randomised held-out cases checked against a separately written oracle; hardcoding the worked example fails.",
             "Tests assert behaviour (amounts, ordering, dicts, raised errors), not source-code strings.",
             "Boundary cases pin every threshold edge (at / below / above).",
             "Mutant implementations prove the tests detect plausible wrong behaviour.",
@@ -146,7 +174,7 @@ def generate_package(archetype, seed, out_dir):
             "config": "task.toml",
             "environment": "environment/Dockerfile (starter shopcore at /app)",
             "solution": "solution/solve.sh (installs reference feature.py)",
-            "verifier": "tests/test.sh (unittest feature + regression)",
+            "verifier": "tests/test.sh (runs feature + regression suites; writes Harbor reward to /logs/verifier/reward.txt and reward.json)",
         },
     }
     _write(os.path.join(out_dir, "task.json"), json.dumps(task_json, indent=2) + "\n")
@@ -198,6 +226,9 @@ def main(argv=None):
     parser.add_argument("--out")
     parser.add_argument("--all-samples", action="store_true")
     parser.add_argument("--list-archetypes", action="store_true")
+    parser.add_argument("--force", action="store_true",
+                        help="allow overwriting a non-empty --out directory "
+                             "outside packages/")
     args = parser.parse_args(argv)
 
     if args.list_archetypes:
@@ -217,7 +248,7 @@ def main(argv=None):
     out = args.out or os.path.join(ROOT, "packages", package_id(args.archetype, args.seed))
     if not os.path.isabs(out):
         out = os.path.join(os.getcwd(), out)
-    info = generate_package(args.archetype, args.seed, out)
+    info = generate_package(args.archetype, args.seed, out, force=args.force)
     print(f"generated {info['id']}: {info['title']}")
     print(f"  -> {info['out']}")
     return 0

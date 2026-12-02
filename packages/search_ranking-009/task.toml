@@ -7,7 +7,7 @@ name = "sam10/search_ranking-009"
 version = "1.0.0"
 description = "Ranked product search with relevance scoring"
 keywords = ["python", "search", "ranking", "relevance"]
-authors = [{ name = "Sam10 (Coding Task Factory)" }]
+authors = [{ name = "Swarnnim Agnihotri (team Sam10)" }]
 
 [metadata]
 difficulty = "hard"
@@ -22,6 +22,7 @@ timeout_sec = 900.0
 
 [verifier]
 timeout_sec = 300.0
+environment_mode = "shared"
 
 [environment]
 network_mode = "no-network"

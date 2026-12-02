@@ -21,8 +21,11 @@ checkout_total(cart, region, discount_amount=0.0) -> CheckoutResult
 - Empty cart: shipping 0, tax 0, total 0.
 
 ## Worked example
-1 x Wireless Headphones (2999) + 1 x Cotton T-Shirt (799), discount INR 200 already applied. Region DL.
-Result: subtotal=INR 3798.00, shipping=INR 0.00, tax=INR 431.76, total=INR 4029.76.
+Cart: 5 x Gel Pen Set (SKU-008, 199 each). Subtotal INR 995.00, discount INR 0.00 already applied, so discounted = INR 995.00 — below the INR 1999 free-shipping threshold. Region DL.
+Shipping = INR 49 flat + 2 x INR 30 (items beyond the first 3) = INR 109.00; tax = 12% of (discounted INR 995.00 + shipping INR 109.00) = INR 132.48.
+Result: subtotal=INR 995.00, shipping=INR 109.00, tax=INR 132.48, total=INR 1236.48.
+
+Second example (free shipping): 1 x Wireless Headphones (2999) + 1 x Cotton T-Shirt (799), discount INR 200 already applied. Discounted = INR 3598.00, at or above the INR 1999 threshold, so shipping=INR 0.00, tax=INR 431.76, total=INR 4029.76.
 
 ## Acceptance criteria
 - Rules hold for arbitrary carts, regions and discounts — especially the discount/shipping/tax interaction (threshold and tax use the discounted amount).

@@ -25,14 +25,45 @@
       "ok": true
     },
     {
+      "label": "mutant earns_on_pre_redemption passes regression tests",
+      "ok": true
+    },
+    {
       "label": "mutant ignores_min_and_max fails feature tests",
+      "ok": true
+    },
+    {
+      "label": "mutant ignores_min_and_max passes regression tests",
       "ok": true
     },
     {
       "label": "mutant proportional_earn fails feature tests",
       "ok": true
+    },
+    {
+      "label": "mutant proportional_earn passes regression tests",
+      "ok": true
     }
   ],
+  "fail_to_pass": [
+    "test_earn_full_hundreds_only",
+    "test_earn_on_payable_after_redemption",
+    "test_negative_amounts_raise",
+    "test_redeem_below_minimum_raises",
+    "test_redeem_exactly_at_minimum",
+    "test_redeem_more_than_balance_raises",
+    "test_redemption_capped_by_percent",
+    "test_zero_subtotal",
+    "test_randomised_cases_match_oracle"
+  ],
+  "fail_to_pass_count": 9,
+  "pass_to_pass_count": 9,
+  "mutants_caught_by_count": {
+    "earns_on_pre_redemption": 4,
+    "ignores_min_and_max": 3,
+    "proportional_earn": 2
+  },
+  "discrimination": 2,
   "variants": {
     "starter": {
       "feature": {

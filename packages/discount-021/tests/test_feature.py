@@ -1,7 +1,7 @@
 """Feature tests for the discount task.
 
 Includes boundary cases plus seeded randomised held-out cases checked
-against an independent oracle re-implementation of the TASK.md rules.
+against a separately written oracle re-implementation of the TASK.md rules.
 Hardcoding the worked example cannot pass the randomised cases.
 """
 import random

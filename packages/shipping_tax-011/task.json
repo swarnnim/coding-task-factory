@@ -20,16 +20,27 @@
   },
   "heldout_seed": 1165534048,
   "example": {
-    "cart": "1 x Wireless Headphones (2999) + 1 x Cotton T-Shirt (799), discount INR 200 already applied",
-    "subtotal": 3798.0,
-    "discount_amount": 200.0,
-    "shipping": 0.0,
-    "tax": 1007.44,
-    "total": 4605.44,
-    "region": "DL"
+    "cart": "5 x Gel Pen Set (SKU-008, 199 each)",
+    "count": 5,
+    "subtotal": 995.0,
+    "discount_amount": 0.0,
+    "shipping": 119.0,
+    "tax": 278.6,
+    "total": 1392.6,
+    "region": "DL",
+    "free_case": {
+      "cart": "1 x Wireless Headphones (2999) + 1 x Cotton T-Shirt (799), discount INR 200 already applied",
+      "count": 2,
+      "subtotal": 3798.0,
+      "discount_amount": 200.0,
+      "shipping": 0.0,
+      "tax": 1007.44,
+      "total": 4605.44,
+      "region": "DL"
+    }
   },
   "anti_shortcut": [
-    "Feature tests include seeded randomised held-out cases checked against an independent oracle; hardcoding the worked example fails.",
+    "Feature tests include seeded randomised held-out cases checked against a separately written oracle; hardcoding the worked example fails.",
     "Tests assert behaviour (amounts, ordering, dicts, raised errors), not source-code strings.",
     "Boundary cases pin every threshold edge (at / below / above).",
     "Mutant implementations prove the tests detect plausible wrong behaviour.",
@@ -45,6 +56,6 @@
     "config": "task.toml",
     "environment": "environment/Dockerfile (starter shopcore at /app)",
     "solution": "solution/solve.sh (installs reference feature.py)",
-    "verifier": "tests/test.sh (unittest feature + regression)"
+    "verifier": "tests/test.sh (runs feature + regression suites; writes Harbor reward to /logs/verifier/reward.txt and reward.json)"
   }
 }

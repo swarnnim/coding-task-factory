@@ -23,8 +23,10 @@ apply_discount(cart, code, order_date) -> DiscountResult
 - On success: `applied=True`, `reason="applied"`.
 
 ## Worked example
-Cart: 1 x Wireless Headphones (SKU-001, electronics, 2999) + 1 x Cotton T-Shirt (SKU-003, clothing, 799). Subtotal INR 3798.00, eligible (electronics) subtotal INR 2999.00, code `MEGA30`, order date 2026-12-01.
-Result: applied=True, discount_amount=INR 899.70, final_total=INR 2898.30, reason="applied".
+Cart: 1 x Wireless Headphones (SKU-001, electronics, 2999 each) + 1 x Cotton T-Shirt (SKU-003, clothing, 799). Subtotal INR 3798.00, eligible (electronics) subtotal INR 2999.00, code `MEGA30`, order date 2026-12-01.
+Result: applied=True, discount_amount=INR 899.70, final_total=INR 2898.30, reason="applied". (30% of INR 2999.00.)
+
+Second example (rejection): cart 1 x Cotton T-Shirt (SKU-003, clothing, 799). Eligible (electronics) subtotal INR 0.00 is below the INR 999 minimum, so applied=False, discount_amount=INR 0.00, final_total=INR 799.00, reason="below_min_spend".
 
 ## Acceptance criteria
 - All rules above hold for arbitrary carts, codes and dates — not just the worked example.
