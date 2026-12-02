@@ -39,7 +39,7 @@
   },
   "baseline": {
     "exit_code": 2,
-    "summary": "1 error in 0.60s",
+    "summary": "1 error in 0.90s",
     "counts": {
       "passed": 0,
       "failed": 0,
@@ -47,12 +47,12 @@
       "errors": 1,
       "xfailed": 0
     },
-    "seconds": 1.4,
+    "seconds": 1.9,
     "expectation_met": true
   },
   "solve_sh": {
     "exit_code": 0,
-    "output": "reference implementation installed to /tmp/click-validate-vf2uy0yy/app/src/click/_taskfeat.py",
+    "output": "reference implementation installed to /tmp/click-validate-4zihb4hb/app/src/click/_taskfeat.py",
     "idempotent": true
   },
   "test_counts": {
@@ -63,7 +63,7 @@
   },
   "reference": {
     "exit_code": 0,
-    "summary": "16 passed in 0.48s",
+    "summary": "16 passed in 0.50s",
     "counts": {
       "passed": 16,
       "failed": 0,
@@ -71,12 +71,12 @@
       "errors": 0,
       "xfailed": 0
     },
-    "seconds": 1.3,
+    "seconds": 1.6,
     "expectation_met": true
   },
   "upstream": {
     "exit_code": 0,
-    "summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.30s",
+    "summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 26.01s",
     "counts": {
       "passed": 2434,
       "failed": 0,
@@ -84,13 +84,13 @@
       "errors": 0,
       "xfailed": 1
     },
-    "seconds": 24.9,
+    "seconds": 30.1,
     "expectation_met": true
   },
   "mutants": {
     "hardcoded_sample": {
       "exit_code": 1,
-      "summary": "12 failed, 4 passed in 0.49s",
+      "summary": "12 failed, 4 passed in 0.62s",
       "counts": {
         "passed": 4,
         "failed": 12,
@@ -98,13 +98,13 @@
         "errors": 0,
         "xfailed": 0
       },
-      "seconds": 1.3,
+      "seconds": 1.7,
       "expectation_met": true,
       "caught_by_failed_tests": 12
     },
     "partial_rule": {
       "exit_code": 1,
-      "summary": "5 failed, 11 passed in 0.38s",
+      "summary": "5 failed, 11 passed in 0.51s",
       "counts": {
         "passed": 11,
         "failed": 5,
@@ -112,7 +112,7 @@
         "errors": 0,
         "xfailed": 0
       },
-      "seconds": 1.2,
+      "seconds": 1.7,
       "expectation_met": true,
       "caught_by_failed_tests": 5
     }

@@ -1021,7 +1021,7 @@ def progress_tests(p: dict) -> str:
         def test_bar_body_width_invariant():
             for width in (1, 5, 13, 40):
                 result = format_progress(2, 9, width=width)
-                body = result[result.index(OPEN) + 1 : result.index(CLOSE)]
+                body = result[result.index(OPEN) + 1 : result.rindex(CLOSE)]
                 assert len(body) == width
 
 
@@ -1588,7 +1588,10 @@ def duration_reference(p: dict) -> str:
         _REQUIRE_DESCENDING = {p["require_descending"]!r}
         _CASE_SENSITIVE = {p["case_sensitive_units"]!r}
         _ORDER = {{u: i for i, u in enumerate(_UNITS)}}
-        _PART = re.compile(r"(\\d+(?:\\.\\d+)?)([A-Za-z])")
+        _PART = re.compile(
+            r"(\\d+(?:\\.\\d+)?) *([A-Za-z])" if _WHITESPACE
+            else r"(\\d+(?:\\.\\d+)?)([A-Za-z])"
+        )
 
 
         def parse_duration(text):
@@ -1765,7 +1768,10 @@ def duration_tests(p: dict) -> str:
         REQUIRE_DESCENDING = {p["require_descending"]!r}
         CASE_SENSITIVE = {p["case_sensitive_units"]!r}
         ORDER = {{u: i for i, u in enumerate(UNITS)}}
-        PART = re.compile(r"(\\d+(?:\\.\\d+)?)([A-Za-z])")
+        PART = re.compile(
+            r"(\\d+(?:\\.\\d+)?) *([A-Za-z])" if WHITESPACE
+            else r"(\\d+(?:\\.\\d+)?)([A-Za-z])"
+        )
 
 
         def oracle(text):
@@ -1891,8 +1897,13 @@ def duration_tests(p: dict) -> str:
 
         def test_whitespace_rule():
             if WHITESPACE:
-                assert parse_duration(" 1h 30m ") == oracle(" 1h 30m ")
+                assert parse_duration(" 90s ") == 90
                 assert parse_duration("90 s") == 90
+                if COMPOUND:
+                    assert parse_duration(" 1h 30m ") == 5400
+                else:
+                    with pytest.raises(ValueError):
+                        parse_duration(" 1h 30m ")
             else:
                 with pytest.raises(ValueError):
                     parse_duration(" 90s")

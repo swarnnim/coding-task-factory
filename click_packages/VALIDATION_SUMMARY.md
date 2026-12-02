@@ -9,12 +9,12 @@ Base: `pallets/click` tag 8.5.1, commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb
 
 | Package | Feature | Test fns | Boundary fns | Baseline | Reference | Upstream suite | Mutants caught | Expectations |
 |---|---|---|---|---|---|---|---|---|
-| choice-021 | Choice alias resolver | 15 | 11 | FAIL ✓ | PASS ✓ | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 23.59s | 2/2 | 9/9 |
-| duration-005 | Duration parser | 17 | 16 | FAIL ✓ | PASS ✓ | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.38s | 2/2 | 9/9 |
-| envvar-007 | Environment-variable resolution helper | 14 | 10 | FAIL ✓ | PASS ✓ | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.68s | 2/2 | 9/9 |
-| optsummary-011 | Option summary ordering for help output | 14 | 10 | FAIL ✓ | PASS ✓ | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.80s | 2/2 | 9/9 |
-| progress-003 | Progress-bar text formatter | 16 | 11 | FAIL ✓ | PASS ✓ | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.30s | 2/2 | 9/9 |
-| table-009 | Table column aligner | 15 | 11 | FAIL ✓ | PASS ✓ | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.29s | 2/2 | 9/9 |
+| choice-021 | Choice alias resolver | 15 | 11 | FAIL ✓ | PASS ✓ | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 28.71s | 2/2 | 9/9 |
+| duration-005 | Duration parser | 17 | 16 | FAIL ✓ | PASS ✓ | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 19.49s | 2/2 | 9/9 |
+| envvar-007 | Environment-variable resolution helper | 14 | 10 | FAIL ✓ | PASS ✓ | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 25.71s | 2/2 | 9/9 |
+| optsummary-011 | Option summary ordering for help output | 14 | 10 | FAIL ✓ | PASS ✓ | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 28.01s | 2/2 | 9/9 |
+| progress-003 | Progress-bar text formatter | 16 | 11 | FAIL ✓ | PASS ✓ | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 26.01s | 2/2 | 9/9 |
+| table-009 | Table column aligner | 15 | 11 | FAIL ✓ | PASS ✓ | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 27.80s | 2/2 | 9/9 |
 
 Totals: **91 feature test functions**, **69
 boundary/edge/error functions**, 40 held-out randomised oracle cases

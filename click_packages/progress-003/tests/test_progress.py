@@ -107,7 +107,7 @@ def test_done_below_zero():
 def test_bar_body_width_invariant():
     for width in (1, 5, 13, 40):
         result = format_progress(2, 9, width=width)
-        body = result[result.index(OPEN) + 1 : result.index(CLOSE)]
+        body = result[result.index(OPEN) + 1 : result.rindex(CLOSE)]
         assert len(body) == width
 
 

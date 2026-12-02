@@ -36,7 +36,7 @@
   },
   "baseline": {
     "exit_code": 2,
-    "summary": "1 error in 0.81s",
+    "summary": "1 error in 0.37s",
     "counts": {
       "passed": 0,
       "failed": 0,
@@ -44,12 +44,12 @@
       "errors": 1,
       "xfailed": 0
     },
-    "seconds": 1.6,
+    "seconds": 0.7,
     "expectation_met": true
   },
   "solve_sh": {
     "exit_code": 0,
-    "output": "reference implementation installed to /tmp/click-validate-_c0a28ra/app/src/click/_taskfeat.py",
+    "output": "reference implementation installed to /tmp/click-validate-y0haffhm/app/src/click/_taskfeat.py",
     "idempotent": true
   },
   "test_counts": {
@@ -60,7 +60,7 @@
   },
   "reference": {
     "exit_code": 0,
-    "summary": "14 passed in 0.51s",
+    "summary": "14 passed in 0.38s",
     "counts": {
       "passed": 14,
       "failed": 0,
@@ -68,12 +68,12 @@
       "errors": 0,
       "xfailed": 0
     },
-    "seconds": 1.5,
+    "seconds": 1.4,
     "expectation_met": true
   },
   "upstream": {
     "exit_code": 0,
-    "summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.68s",
+    "summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 25.71s",
     "counts": {
       "passed": 2434,
       "failed": 0,
@@ -81,13 +81,13 @@
       "errors": 0,
       "xfailed": 1
     },
-    "seconds": 25.6,
+    "seconds": 30.1,
     "expectation_met": true
   },
   "mutants": {
     "hardcoded_sample": {
       "exit_code": 1,
-      "summary": "12 failed, 2 passed in 0.50s",
+      "summary": "12 failed, 2 passed in 0.90s",
       "counts": {
         "passed": 2,
         "failed": 12,
@@ -95,13 +95,13 @@
         "errors": 0,
         "xfailed": 0
       },
-      "seconds": 1.1,
+      "seconds": 2.2,
       "expectation_met": true,
       "caught_by_failed_tests": 12
     },
     "partial_rule": {
       "exit_code": 1,
-      "summary": "2 failed, 12 passed in 0.39s",
+      "summary": "2 failed, 12 passed in 0.40s",
       "counts": {
         "passed": 12,
         "failed": 2,

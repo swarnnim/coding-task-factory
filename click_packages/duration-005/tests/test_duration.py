@@ -15,7 +15,10 @@ ALLOW_FRACTION = True
 REQUIRE_DESCENDING = True
 CASE_SENSITIVE = True
 ORDER = {u: i for i, u in enumerate(UNITS)}
-PART = re.compile(r"(\d+(?:\.\d+)?)([A-Za-z])")
+PART = re.compile(
+    r"(\d+(?:\.\d+)?) *([A-Za-z])" if WHITESPACE
+    else r"(\d+(?:\.\d+)?)([A-Za-z])"
+)
 
 
 def oracle(text):
@@ -141,8 +144,13 @@ def test_descending_rule():
 
 def test_whitespace_rule():
     if WHITESPACE:
-        assert parse_duration(" 1h 30m ") == oracle(" 1h 30m ")
+        assert parse_duration(" 90s ") == 90
         assert parse_duration("90 s") == 90
+        if COMPOUND:
+            assert parse_duration(" 1h 30m ") == 5400
+        else:
+            with pytest.raises(ValueError):
+                parse_duration(" 1h 30m ")
     else:
         with pytest.raises(ValueError):
             parse_duration(" 90s")

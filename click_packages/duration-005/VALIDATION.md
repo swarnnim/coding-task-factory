@@ -11,10 +11,10 @@ fresh vendored click tree + pytest venv; no Docker on this VM).
 | Check | Result | Detail |
 |---|---|---|
 | Structure complete | PASS | missing: none; task.toml parses: True; base_commit recorded: True |
-| Feature tests on baseline | FAIL (expected) | 1 error in 0.48s |
+| Feature tests on baseline | FAIL (expected) | 1 error in 1.10s |
 | solve.sh (idempotent) | PASS | exit 0, second run exit 0: True |
-| Feature tests after reference | PASS | 17 passed in 0.29s |
-| Upstream click suite (after reference) | PASS | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.38s (24.6s) |
+| Feature tests after reference | PASS | 17 passed in 0.32s |
+| Upstream click suite (after reference) | PASS | 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 19.49s (21.9s) |
 | Mutant `hardcoded_sample` | FAIL (caught) | 16 failed, 1 passed |
 | Mutant `partial_rule` | FAIL (caught) | 9 failed, 8 passed |
 

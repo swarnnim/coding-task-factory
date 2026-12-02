@@ -10,7 +10,10 @@ _ALLOW_FRACTION = True
 _REQUIRE_DESCENDING = True
 _CASE_SENSITIVE = True
 _ORDER = {u: i for i, u in enumerate(_UNITS)}
-_PART = re.compile(r"(\d+(?:\.\d+)?)([A-Za-z])")
+_PART = re.compile(
+    r"(\d+(?:\.\d+)?) *([A-Za-z])" if _WHITESPACE
+    else r"(\d+(?:\.\d+)?)([A-Za-z])"
+)
 
 
 def parse_duration(text):
