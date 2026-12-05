@@ -232,7 +232,7 @@ demonstrates.
 
 - Track 1: Coding Task Factory · Team Sam10 (solo) — Swarnnim Agnihotri
 - Repository: https://github.com/swarnnim/coding-task-factory
-- Demo video: https://youtu.be/YtUxxZ_e5yo
+- Demo video: https://youtu.be/KzxWU29uNs0
 - Tools/models declaration: `TECHNICAL.md`
 - Licence: MIT
 - Prototype submission deadline: 6 Dec 2026, 11:55 PM IST (dashboard cutoff)
